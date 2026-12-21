@@ -1,0 +1,53 @@
+backend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/bjorngudmundssonis/time-backend
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  port: 3000
+  service:
+    type: ClusterIP
+    port: 3000
+  # Timezone the server reports its time in
+  timezone: UTC
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/bjorngudmundssonis/time-frontend
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  port: 8080
+  service:
+    type: ClusterIP
+    port: 80
+  resources:
+    requests:
+      cpu: 50m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 64Mi
+
+# The images are private on GHCR; create this secret in the release namespace first:
+#   kubectl create secret docker-registry ghcr-pull --docker-server=ghcr.io \
+#     --docker-username=<github-user> --docker-password=<PAT with read:packages>
+imagePullSecrets:
+  - name: ghcr-pull
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  host: time-app.local
+  tls: []
+  #  - secretName: time-app-tls
+  #    hosts:
+  #      - time-app.local

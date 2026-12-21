@@ -1,0 +1,23 @@
+# Gauntlet installs the chart in helm/time-app with Flux (a flux: folder, see gauntlet.yaml).
+# The chart comes from the repository Gauntlet's Flux fetches, GitRepository gauntlet-source.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: time-app
+  namespace: flux-system
+spec:
+  interval: 10m
+  timeout: 5m
+  targetNamespace: default
+  releaseName: time-app
+  chart:
+    spec:
+      chart: ./helm/time-app
+      sourceRef: { kind: GitRepository, name: gauntlet-source }
+  install:
+    remediation: { retries: 2 }
+  values:
+    # Gauntlet signs the pods in to ghcr.io through the default ServiceAccount (gauntlet.yaml's
+    # imagePull). A pod that names pull secrets of its own doesn't get the ServiceAccount's, so
+    # the chart's ghcr-pull is left out here.
+    imagePullSecrets: []

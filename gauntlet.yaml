@@ -1,0 +1,19 @@
+# Gauntlet test environment for time-app: Flux follows this repository and installs the Helm chart
+# through a HelmRelease (deploy/gauntlet). The images on ghcr.io are private: imagePull names only the
+# registry, so the project's registry connection signs in (gauntlet registry login).
+apiVersion: gauntlet.dev/v1
+kind: App
+metadata: { name: time-app }
+spec:
+  ttl: 1h
+  entrypoint: time-app-frontend
+  app:
+    type: kustomize
+    kustomize:
+      flux: ./deploy/gauntlet
+      timeout: 5m
+      expose: { time-app-frontend: 80 }
+      source:
+        git: https://github.com/BjornGudmundssonIS/gauntlet-test-app.git
+        ref: main
+        imagePull: { registry: ghcr.io/bjorngudmundssonis }

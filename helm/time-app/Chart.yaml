@@ -1,0 +1,6 @@
+apiVersion: v2
+name: time-app
+description: A simple Vue.js frontend that displays the time and day fetched from a Node.js backend
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
