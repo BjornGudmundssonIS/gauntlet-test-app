@@ -14,6 +14,9 @@ spec:
     spec:
       chart: ./helm/time-app
       sourceRef: { kind: GitRepository, name: gauntlet-source }
+      # Rebuild the chart on every commit: by default Flux repackages a chart from git only when
+      # Chart.yaml's version changes, so chart fixes would wait for a version bump.
+      reconcileStrategy: Revision
   install:
     remediation: { retries: 2 }
   values:
